@@ -1,16 +1,29 @@
 :root {
-  --navy: #06283d;
-  --navy-light: #0c4a6e;
-  --blue: #0284c7;
-  --blue-soft: #eaf6fc;
-  --bg: #f4f7fb;
-  --card: #ffffff;
-  --text: #1f2937;
-  --muted: #64748b;
-  --border: #dbe5ee;
-  --success: #16815d;
+  --background: #f7f8fb;
+  --surface: #ffffff;
+  --surface-soft: #f1f5fb;
+  --brand-cream: #fffde1;
+  --brand-yellow: #fff1a8;
+  --brand-purple: #6e56cf;
+  --brand-purple-dark: #5842b8;
+  --brand-red: #c94b54;
+  --text: #23262b;
+  --muted: #5f6b7a;
+  --primary: #0b3a8a;
+  --primary-light: #245cb1;
+  --border: #d5deeb;
+  --success: #15803d;
+  --shadow: 0 16px 36px rgba(11, 58, 138, 0.1);
+  --brand-shadow: 0 7px 0 var(--primary);
+
+  /* Aliases keep the activity-specific styles readable. */
+  --navy: var(--primary);
+  --navy-light: var(--primary-light);
+  --blue: var(--brand-purple);
+  --blue-soft: var(--surface-soft);
+  --bg: var(--background);
+  --card: var(--surface);
   --warning: #c77700;
-  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 
   /* צבעי המגרש נשארים ייעודיים להמחשה. */
   --gold: #facc15;
@@ -31,10 +44,22 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, "Heebo", sans-serif;
+  font-family:
+    "Noto Sans Hebrew",
+    "Montserrat",
+    Arial,
+    sans-serif;
   color: var(--text);
-  background: linear-gradient(180deg, #eef5fa 0%, var(--bg) 260px);
+  background: var(--background);
   line-height: 1.6;
+}
+
+html[lang="en"] body {
+  font-family:
+    "Montserrat",
+    "Manrope",
+    Arial,
+    sans-serif;
 }
 
 button,
@@ -42,62 +67,172 @@ input {
   font: inherit;
 }
 
-/* כותרת */
-
-.site-header {
-  color: var(--white);
-  background: linear-gradient(135deg, var(--navy), var(--navy-light));
-  padding: 22px 6%;
+button,
+.fundamatics-home-link {
+  font-family:
+    "Manrope",
+    "Noto Sans Hebrew",
+    Arial,
+    sans-serif;
 }
 
-.header-content {
-  width: min(1180px, 100%);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(220px, 300px) 1fr;
+#app {
+  width: min(1160px, calc(100% - 32px));
+  margin: 22px auto 36px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(24px, 4vw, 48px);
-  direction: ltr;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+  padding: 16px 18px;
+  border: 2px solid var(--primary);
+  border-radius: 22px;
+  background: var(--brand-cream);
+  color: var(--text);
+  box-shadow:
+    var(--brand-shadow),
+    var(--shadow);
 }
 
-.header-logo {
-  justify-self: start;
+.brand-product-lockup {
+  display: flex;
+  flex: 1 1 560px;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
 }
 
-.header-logo img {
+.fundamatics-brand {
+  display: flex;
+  width: min(230px, 42vw);
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 18px 7px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+}
+
+.fundamatics-brand img {
   display: block;
-  width: 280px;
-  max-width: 100%;
+  width: 100%;
   height: auto;
 }
 
-.header-text {
-  direction: rtl;
-  text-align: right;
-  justify-self: end;
+.brand-tagline {
+  color: var(--brand-yellow);
+  font-family: cursive;
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.15;
 }
 
-.header-text h1 {
+.brand-divider {
+  color: var(--primary);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.product-identity {
+  min-width: 0;
+}
+
+.app-header h1 {
+  margin: 0 0 2px;
+  color: var(--primary);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.app-header p {
   margin: 0;
-  color: #ffffff;
-  font-size: clamp(1.7rem, 4vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.25;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
-.header-text .subtitle {
-  max-width: 760px;
-  margin: 8px 0 0;
-  color: #d9edf8;
-  font-size: 1rem;
-  line-height: 1.6;
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.language-option {
+  width: auto;
+  min-width: 0;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-option:hover {
+  background: var(--surface-soft);
+}
+
+.language-option.is-active,
+.language-option.is-active:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.fundamatics-home-link {
+  flex: 0 0 auto;
+  padding: 10px 18px;
+  border: 2px solid var(--brand-purple);
+  border-radius: 999px;
+  color: var(--brand-purple-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.fundamatics-home-link:hover {
+  background: var(--brand-purple);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.fundamatics-brand:focus-visible,
+.fundamatics-home-link:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(110, 86, 207, 0.35);
+  outline-offset: 3px;
 }
 
 /* מבנה */
 
 .app-layout {
-  width: min(1180px, 92%);
-  margin: 28px auto 60px;
+  width: 100%;
+  margin: 0;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
   gap: 22px;
@@ -115,12 +250,12 @@ input {
 .controls-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 26px;
   box-shadow: var(--shadow);
 }
 
 .simulation-panel {
-  padding: 20px;
+  padding: 24px;
 }
 
 .section-heading {
@@ -146,9 +281,9 @@ input {
 .model-badge {
   flex: 0 0 auto;
   padding: 6px 11px;
-  color: var(--navy);
-  background: var(--blue-soft);
-  border: 1px solid #c9e8f8;
+  color: var(--primary);
+  background: var(--brand-cream);
+  border: 1px solid var(--border);
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 700;
@@ -238,9 +373,9 @@ input {
 .instruction-box {
   margin-top: 14px;
   padding: 16px;
-  color: var(--navy);
-  background: var(--blue-soft);
-  border: 1px solid #c9e8f8;
+  color: var(--text);
+  background: var(--brand-cream);
+  border: 1px solid var(--border);
   border-radius: 18px;
   line-height: 1.5;
 }
@@ -267,7 +402,7 @@ input {
 }
 
 .primary-card {
-  border-right: 6px solid var(--blue);
+  border-inline-start: 6px solid var(--brand-purple);
 }
 
 .main-equation {
@@ -319,8 +454,8 @@ input {
 
 .identity-card {
   padding: 16px;
-  background: var(--blue-soft);
-  border-color: #c9e8f8;
+  background: var(--surface-soft);
+  border-color: var(--border);
 }
 
 .identity-card h2 {
@@ -379,7 +514,7 @@ input {
   min-width: 73px;
   padding: 5px 8px;
   color: var(--navy);
-  background: var(--blue-soft);
+  background: var(--surface-soft);
   border-radius: 10px;
   text-align: center;
 }
@@ -387,7 +522,7 @@ input {
 .controls-card input[type="range"] {
   width: 100%;
   height: 6px;
-  accent-color: var(--blue);
+  accent-color: var(--brand-purple);
   cursor: pointer;
 }
 
@@ -408,42 +543,37 @@ input {
 }
 
 .button-row button {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 11px 16px;
+  min-width: 120px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 12px 22px;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    transform 0.15s ease,
+    background 0.15s ease;
 }
 
 .primary-button {
   color: var(--white);
-  background: var(--blue);
-  border-color: var(--blue) !important;
+  background: var(--brand-purple);
 }
 
 .secondary-button {
-  color: var(--navy);
+  color: var(--brand-purple-dark);
   background: var(--white);
+  border-color: var(--brand-purple) !important;
 }
 
 .button-row button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.16);
-}
-
-.button-row button:focus-visible,
-input[type="range"]:focus-visible {
-  outline: 3px solid rgba(2, 132, 199, 0.3);
-  outline-offset: 3px;
+  background: var(--brand-purple-dark);
+  color: white;
 }
 
 footer {
-  padding: 0 16px 28px;
+  padding: 28px 16px 0;
   color: var(--muted);
   text-align: center;
   font-size: 14px;
@@ -451,14 +581,22 @@ footer {
 
 /* טאבלט */
 
-@media (max-width: 900px) {
-  .header-content {
-    grid-template-columns: minmax(190px, 240px) 1fr;
-    gap: 24px;
+@media (max-width: 850px) {
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
   }
 
-  .header-logo img {
-    width: 230px;
+  .brand-product-lockup {
+    flex-basis: auto;
+  }
+
+  .header-actions {
+    justify-content: space-between;
+  }
+
+  .fundamatics-home-link {
+    align-self: flex-start;
   }
 
   .app-layout {
@@ -478,41 +616,60 @@ footer {
 
 /* נייד */
 
-@media (max-width: 560px) {
-  .site-header {
-    padding: 22px 5%;
+@media (max-width: 650px) {
+  #app {
+    width: min(100% - 16px, 1160px);
+    margin: 10px auto 24px;
   }
 
-  .header-content {
-    display: flex;
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .brand-product-lockup {
+    align-items: flex-start;
     flex-direction: column;
     gap: 12px;
+  }
+
+  .fundamatics-brand {
+    width: min(220px, 100%);
+  }
+
+  .brand-divider {
+    display: none;
+  }
+
+  .header-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .language-switcher {
+    align-self: flex-start;
+  }
+
+  .fundamatics-home-link {
+    align-self: stretch;
     text-align: center;
-  }
-
-  .header-logo img {
-    width: 220px;
-  }
-
-  .header-text {
-    text-align: center;
-  }
-
-  .header-text h1 {
-    font-size: 1.7rem;
-  }
-
-  .header-text .subtitle {
-    font-size: 14px;
   }
 
   .app-layout {
-    width: min(94%, 1180px);
-    margin-top: 20px;
+    width: 100%;
   }
 
   .simulation-panel {
-    padding: 14px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .information-panel {
@@ -525,6 +682,10 @@ footer {
 
   .button-row {
     grid-template-columns: 1fr;
+  }
+
+  .button-row button {
+    width: 100%;
   }
 
   .values-grid {
@@ -543,6 +704,10 @@ footer {
   }
 
   .button-row button {
+    transition: none;
+  }
+
+  .fundamatics-home-link {
     transition: none;
   }
 }

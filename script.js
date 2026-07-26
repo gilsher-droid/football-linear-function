@@ -460,7 +460,14 @@ function updateSlopeTriangle(
   );
 
   deltaXLabel.textContent =
-    `Δx = ${formatNumber(deltaX)} מ׳`;
+    `Δx = ${i18n.t(
+      "unit.meters",
+      {
+        value: formatNumber(
+          deltaX
+        )
+      }
+    )}`;
 
   deltaYLabel.setAttribute(
     "x",
@@ -473,7 +480,14 @@ function updateSlopeTriangle(
   );
 
   deltaYLabel.textContent =
-    `Δy = ${formatNumber(deltaY)} מ׳`;
+    `Δy = ${i18n.t(
+      "unit.meters",
+      {
+        value: formatNumber(
+          deltaY
+        )
+      }
+    )}`;
 
   const isVertical =
     Math.abs(deltaX) < 0.005;
@@ -555,16 +569,20 @@ function updateMathematicalDisplay(
       "x = 0";
 
     equationExplanation.textContent =
-      "בעיטה ישרה למרכז השער היא ישר אנכי.";
+      i18n.t(
+        "math.verticalExplanation"
+      );
 
     slopeValue.textContent =
-      "לא מוגדר";
+      i18n.t("math.undefined");
 
     tangentValue.textContent =
-      "לא מוגדר";
+      i18n.t("math.undefined");
 
     identityResult.textContent =
-      "בישר אנכי: Δx = 0 ולכן השיפוע אינו מוגדר";
+      i18n.t(
+        "math.verticalIdentity"
+      );
 
     identityResult.classList.add(
       "undefined"
@@ -578,8 +596,12 @@ function updateMathematicalDisplay(
 
     equationExplanation.textContent =
       slope > 0
-        ? "השיפוע חיובי."
-        : "השיפוע שלילי.";
+        ? i18n.t(
+          "math.positiveSlope"
+        )
+        : i18n.t(
+          "math.negativeSlope"
+        );
 
     slopeValue.textContent =
       formatNumber(
@@ -605,16 +627,45 @@ function updateMathematicalDisplay(
     `${formatNumber(angleDegrees, 2)}°`;
 
   pathLengthValue.textContent =
-    `${formatNumber(pathLength, 2)} מ׳`;
+    i18n.t(
+      "unit.meters",
+      {
+        value: formatNumber(
+          pathLength,
+          2
+        )
+      }
+    );
 
   distanceValue.textContent =
-    `${formatNumber(distance)} מ׳`;
+    i18n.t(
+      "unit.meters",
+      {
+        value: formatNumber(
+          distance
+        )
+      }
+    );
 
   ballSideValue.textContent =
-    `${formatNumber(ballSide)} מ׳`;
+    i18n.t(
+      "unit.meters",
+      {
+        value: formatNumber(
+          ballSide
+        )
+      }
+    );
 
   targetValue.textContent =
-    `${formatNumber(targetSide)} מ׳`;
+    i18n.t(
+      "unit.meters",
+      {
+        value: formatNumber(
+          targetSide
+        )
+      }
+    );
 }
 
 function getSvgPoint(event) {
@@ -918,6 +969,26 @@ resetButton.addEventListener(
 
     updateScene();
   }
+);
+
+document
+  .querySelectorAll(
+    ".language-option"
+  )
+  .forEach((button) => {
+    button.addEventListener(
+      "click",
+      () => {
+        i18n.setLocale(
+          button.dataset.locale
+        );
+      }
+    );
+  });
+
+window.addEventListener(
+  "football-linear-function:localechange",
+  updateScene
 );
 
 updateScene();

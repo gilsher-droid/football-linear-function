@@ -4,34 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>פונקציה לינארית בכדורגל | Fundamatics</title>
+  <title>פונקציה לינארית בכדורגל — Fundamatics</title>
 
   <meta
     name="description"
     content="יישומון אינטראקטיבי להמחשת ישרים, שיפוע, זווית וטנגנס באמצעות בעיטה שטוחה לשער."
   />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+Hebrew:wght@400;600;700;800&amp;display=swap"
+  />
+  <link rel="stylesheet" href="style.css?v=bilingual-1" />
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="header-content">
-      <div class="header-logo">
+  <div id="app">
+  <header
+    id="app-header"
+    class="app-header"
+    data-i18n-aria="header.aria"
+    aria-label="פונקציה לינארית בכדורגל מבית Fundamatics"
+  >
+    <div class="brand-product-lockup">
+      <a
+        class="fundamatics-brand"
+        href="https://fundamatics.com/"
+        aria-label="Fundamatics — Maths for life"
+      >
         <img
           src="assets/Fundamatics_full_logo_white.svg"
           alt="Fundamatics"
         />
-      </div>
+        <span class="brand-tagline">Maths for life</span>
+      </a>
 
-      <div class="header-text">
-        <h1>פונקציה לינארית בתוך משחק הכדורגל</h1>
+      <span class="brand-divider" aria-hidden="true">/</span>
 
-        <p class="subtitle">
+      <div class="product-identity">
+        <h1 data-i18n="header.title">פונקציה לינארית בכדורגל</h1>
+
+        <p data-i18n="header.subtitle">
           ציר x לרוחב המגרש, ציר y לכיוון השער,
           והזווית נמדדת מציר x החיובי.
         </p>
       </div>
+    </div>
+
+    <div class="header-actions">
+      <div
+        class="language-switcher"
+        role="group"
+        data-i18n-aria="language.label"
+        aria-label="בחירת שפה"
+      >
+        <button
+          class="language-option"
+          type="button"
+          data-locale="he"
+          lang="he"
+        >
+          עברית
+        </button>
+
+        <button
+          class="language-option"
+          type="button"
+          data-locale="en"
+          lang="en"
+        >
+          English
+        </button>
+      </div>
+
+      <a
+        class="fundamatics-home-link"
+        href="https://fundamatics.com/"
+        data-i18n="header.home"
+      >
+        חזרה ל־Fundamatics
+      </a>
     </div>
   </header>
 
@@ -39,11 +93,11 @@
     <section class="simulation-panel">
       <div class="section-heading">
         <div>
-          <h2>בעיטה שטוחה לשער</h2>
-          <p>חצי מגרש בקנה מידה אמיתי: 68 × 52.5 מטר.</p>
+          <h2 data-i18n="simulation.title">בעיטה שטוחה לשער</h2>
+          <p data-i18n="simulation.scale">חצי מגרש בקנה מידה אמיתי: 68 × 52.5 מטר.</p>
         </div>
 
-        <div class="model-badge">מודל של ישר</div>
+        <div class="model-badge" data-i18n="simulation.badge">מודל של ישר</div>
       </div>
 
       <div class="pitch-wrapper">
@@ -52,6 +106,7 @@
           viewBox="0 0 956 710"
           preserveAspectRatio="xMidYMid meet"
           role="img"
+          data-i18n-aria="simulation.aria"
           aria-label="חצי מגרש כדורגל תקני עם מערכת צירים, כדור, שחקן, שער ומסלול בעיטה"
         >
           <defs>
@@ -263,6 +318,7 @@
               fill="#ffffff"
               font-size="19"
               font-weight="700"
+              data-i18n="simulation.goal"
             >
               השער
             </text>
@@ -453,17 +509,17 @@
       <div class="legend">
         <div class="legend-item">
           <span class="legend-ball"></span>
-          <span>מיקום הכדור</span>
+          <span data-i18n="legend.ball">מיקום הכדור</span>
         </div>
 
         <div class="legend-item">
           <span class="legend-target"></span>
-          <span>נקודת היעד</span>
+          <span data-i18n="legend.target">נקודת היעד</span>
         </div>
 
         <div class="legend-item">
           <span class="legend-line"></span>
-          <span>מסלול הבעיטה</span>
+          <span data-i18n="legend.path">מסלול הבעיטה</span>
         </div>
       </div>
 
@@ -473,6 +529,7 @@
             id="kickButton"
             type="button"
             class="primary-button"
+            data-i18n="actions.kick"
           >
             ⚽ בעט בכדור
           </button>
@@ -481,19 +538,22 @@
             id="resetButton"
             type="button"
             class="secondary-button"
+            data-i18n="actions.reset"
           >
             איפוס
           </button>
         </section>
 
-        גררו את הכדור ואת נקודת היעד. בכל שינוי יתעדכנו
-        המשוואה, הזווית, השיפוע והטנגנס.
+        <span data-i18n="simulation.instructions">
+          גררו את הכדור ואת נקודת היעד. בכל שינוי יתעדכנו
+          המשוואה, הזווית, השיפוע והטנגנס.
+        </span>
       </div>
     </section>
 
     <aside class="information-panel">
       <section class="math-card primary-card">
-        <h2>משוואת מסלול הבעיטה</h2>
+        <h2 data-i18n="math.equationTitle">משוואת מסלול הבעיטה</h2>
 
         <div
           id="equationDisplay"
@@ -502,35 +562,35 @@
           x = 0
         </div>
 
-        <p id="equationExplanation">
+        <p id="equationExplanation" data-i18n="math.verticalExplanation">
           בעיטה ישרה למרכז השער היא ישר אנכי.
         </p>
       </section>
 
       <section class="values-grid">
         <article class="value-card">
-          <span>שיפוע</span>
+          <span data-i18n="math.slope">שיפוע</span>
           <strong id="slopeValue">לא מוגדר</strong>
         </article>
 
         <article class="value-card">
-          <span>זווית θ</span>
+          <span data-i18n="math.angle">זווית θ</span>
           <strong id="angleValue">90°</strong>
         </article>
 
         <article class="value-card">
-          <span>tan(θ)</span>
+          <span data-i18n="math.tangent">tan(θ)</span>
           <strong id="tangentValue">לא מוגדר</strong>
         </article>
 
         <article class="value-card">
-          <span>אורך המסלול</span>
+          <span data-i18n="math.pathLength">אורך המסלול</span>
           <strong id="pathLengthValue">18 מ׳</strong>
         </article>
       </section>
 
       <section class="identity-card">
-        <h2>הקשר בין שיפוע לטנגנס</h2>
+        <h2 data-i18n="math.identityTitle">הקשר בין שיפוע לטנגנס</h2>
 
         <div class="identity-line">
           <span>m</span>
@@ -547,16 +607,17 @@
         <div
           id="identityResult"
           class="identity-result"
+          data-i18n="math.verticalIdentity"
         >
           בישר אנכי: השיפוע אינו מוגדר
         </div>
       </section>
 
       <section class="controls-card">
-        <h2>מיקום הכדור</h2>
+        <h2 data-i18n="controls.ballTitle">מיקום הכדור</h2>
 
         <label for="distanceSlider">
-          <span>מרחק מהשער</span>
+          <span data-i18n="controls.distance">מרחק מהשער</span>
           <strong id="distanceValue">18 מ׳</strong>
         </label>
 
@@ -570,7 +631,7 @@
         />
 
         <label for="ballSideSlider">
-          <span>מיקום לרוחב</span>
+          <span data-i18n="controls.side">מיקום לרוחב</span>
           <strong id="ballSideValue">0 מ׳</strong>
         </label>
 
@@ -583,12 +644,12 @@
           value="0"
         />
 
-        <h2 class="target-heading">
+        <h2 class="target-heading" data-i18n="controls.targetTitle">
           נקודת היעד בשער
         </h2>
 
         <label for="targetSlider">
-          <span>מיקום היעד</span>
+          <span data-i18n="controls.target">מיקום היעד</span>
           <strong id="targetValue">0 מ׳</strong>
         </label>
 
@@ -604,11 +665,12 @@
     </aside>
   </main>
 
-  <footer>
+  <footer data-i18n="footer">
     Fundamatics — Maths for life
   </footer>
+  </div>
 
-  <script src="script.js"></script>
+  <script src="i18n.js?v=bilingual-1"></script>
+  <script src="script.js?v=bilingual-1"></script>
 </body>
 </html>
-
