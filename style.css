@@ -2,17 +2,21 @@
   --navy: #06283d;
   --navy-light: #0c4a6e;
   --blue: #0284c7;
-  --sky: #e0f2fe;
+  --blue-soft: #eaf6fc;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #64748b;
+  --border: #dbe5ee;
+  --success: #16815d;
+  --warning: #c77700;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+  /* צבעי המגרש נשארים ייעודיים להמחשה. */
   --gold: #facc15;
   --yellow-line: #fff7ae;
   --white: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
-  --panel: #ffffff;
-  --border: #dbe4ec;
-  --success: #15803d;
   --success-light: #dcfce7;
-  --warning: #92400e;
   --warning-light: #fef3c7;
 }
 
@@ -27,15 +31,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--ink);
-  background:
-    linear-gradient(
-      180deg,
-      #eaf4f8 0%,
-      #f8fafc 55%,
-      #eef4f7 100%
-    );
+  font-family: Arial, "Heebo", sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #eef5fa 0%, var(--bg) 260px);
+  line-height: 1.6;
 }
 
 button,
@@ -47,28 +46,17 @@ input {
 
 .site-header {
   color: var(--white);
-  background:
-    radial-gradient(
-      circle at top right,
-      rgba(56, 189, 248, 0.22),
-      transparent 35%
-    ),
-    linear-gradient(
-      135deg,
-      var(--navy),
-      var(--navy-light)
-    );
-  padding: 12px 18px;
-  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.18);
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  padding: 22px 6%;
 }
 
 .header-content {
-  width: min(1200px, 96%);
+  width: min(1180px, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: minmax(220px, 300px) 1fr;
   align-items: center;
-  gap: 40px;
+  gap: clamp(24px, 4vw, 48px);
   direction: ltr;
 }
 
@@ -78,7 +66,7 @@ input {
 
 .header-logo img {
   display: block;
-  width: 300px;
+  width: 280px;
   max-width: 100%;
   height: auto;
 }
@@ -92,27 +80,27 @@ input {
 .header-text h1 {
   margin: 0;
   color: #ffffff;
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .header-text .subtitle {
-  max-width: 700px;
-  margin: 6px 0 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 15px;
-  line-height: 1.45;
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: #d9edf8;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 /* מבנה */
 
 .app-layout {
-  width: min(1240px, 96%);
-  margin: 20px auto;
+  width: min(1180px, 92%);
+  margin: 28px auto 60px;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
-  gap: 20px;
+  gap: 22px;
   align-items: start;
 }
 
@@ -125,16 +113,14 @@ input {
 .math-card,
 .identity-card,
 .controls-card {
-  background: var(--panel);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 20px;
-  box-shadow:
-    0 14px 35px rgba(15, 23, 42, 0.09),
-    0 2px 8px rgba(15, 23, 42, 0.04);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
 }
 
 .simulation-panel {
-  padding: 16px;
+  padding: 20px;
 }
 
 .section-heading {
@@ -147,7 +133,8 @@ input {
 
 .section-heading h2 {
   margin: 0 0 4px;
-  font-size: 22px;
+  color: var(--navy);
+  font-size: 1.4rem;
 }
 
 .section-heading p {
@@ -158,12 +145,12 @@ input {
 
 .model-badge {
   flex: 0 0 auto;
-  padding: 7px 12px;
-  color: #164e63;
-  background: #cffafe;
-  border: 1px solid #67e8f9;
+  padding: 6px 11px;
+  color: var(--navy);
+  background: var(--blue-soft);
+  border: 1px solid #c9e8f8;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
@@ -249,12 +236,12 @@ input {
 }
 
 .instruction-box {
-  margin-top: 12px;
-  padding: 12px 14px;
-  color: #164e63;
-  background: #ecfeff;
-  border: 1px solid #a5f3fc;
-  border-radius: 13px;
+  margin-top: 14px;
+  padding: 16px;
+  color: var(--navy);
+  background: var(--blue-soft);
+  border: 1px solid #c9e8f8;
+  border-radius: 18px;
   line-height: 1.5;
 }
 
@@ -268,13 +255,14 @@ input {
 
 .math-card,
 .controls-card {
-  padding: 15px;
+  padding: 18px;
 }
 
 .math-card h2,
 .identity-card h2,
 .controls-card h2 {
   margin: 0 0 9px;
+  color: var(--navy);
   font-size: 18px;
 }
 
@@ -286,7 +274,7 @@ input {
   direction: ltr;
   margin: 8px 0;
   text-align: center;
-  color: var(--navy-light);
+  color: var(--navy);
   font-size: clamp(28px, 4vw, 36px);
   font-weight: 800;
 }
@@ -306,12 +294,11 @@ input {
 
 .value-card {
   min-width: 0;
-  padding: 11px;
-  background: var(--panel);
+  padding: 14px;
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow:
-    0 5px 14px rgba(15, 23, 42, 0.05);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
 }
 
 .value-card span {
@@ -324,20 +311,16 @@ input {
 .value-card strong {
   display: block;
   direction: ltr;
-  color: var(--ink);
+  color: var(--navy);
   font-size: 19px;
 }
 
 /* שיפוע וטנגנס */
 
 .identity-card {
-  padding: 10px 13px;
-  background:
-    linear-gradient(
-      145deg,
-      #f8fafc,
-      #eff6ff
-    );
+  padding: 16px;
+  background: var(--blue-soft);
+  border-color: #c9e8f8;
 }
 
 .identity-card h2 {
@@ -353,9 +336,9 @@ input {
   gap: 8px;
   margin: 4px 0;
   padding: 5px 8px;
-  background: var(--white);
-  border: 1px solid #dbeafe;
-  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   text-align: center;
   font-size: 15px;
   font-weight: 700;
@@ -388,16 +371,16 @@ input {
   align-items: center;
   gap: 12px;
   margin: 11px 0 6px;
-  color: #1e293b;
+  color: var(--text);
   font-weight: 700;
 }
 
 .controls-card label strong {
   min-width: 73px;
   padding: 5px 8px;
-  color: var(--navy-light);
-  background: var(--sky);
-  border-radius: 8px;
+  color: var(--navy);
+  background: var(--blue-soft);
+  border-radius: 10px;
   text-align: center;
 }
 
@@ -425,31 +408,42 @@ input {
 }
 
 .button-row button {
-  border: 0;
-  border-radius: 13px;
-  padding: 12px;
-  font-size: 16px;
-  font-weight: 800;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .primary-button {
-  color: #172554;
-  background:
-    linear-gradient(
-      135deg,
-      #fde047,
-      #f59e0b
-    );
+  color: var(--white);
+  background: var(--blue);
+  border-color: var(--blue) !important;
 }
 
 .secondary-button {
-  color: #172554;
-  background: #dbeafe;
+  color: var(--navy);
+  background: var(--white);
+}
+
+.button-row button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.16);
+}
+
+.button-row button:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 3px solid rgba(2, 132, 199, 0.3);
+  outline-offset: 3px;
 }
 
 footer {
-  padding: 16px;
+  padding: 0 16px 28px;
   color: var(--muted);
   text-align: center;
   font-size: 14px;
@@ -457,14 +451,14 @@ footer {
 
 /* טאבלט */
 
-@media (max-width: 920px) {
+@media (max-width: 900px) {
   .header-content {
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: minmax(190px, 240px) 1fr;
     gap: 24px;
   }
 
   .header-logo img {
-    width: 240px;
+    width: 230px;
   }
 
   .app-layout {
@@ -484,9 +478,9 @@ footer {
 
 /* נייד */
 
-@media (max-width: 650px) {
+@media (max-width: 560px) {
   .site-header {
-    padding: 14px 13px;
+    padding: 22px 5%;
   }
 
   .header-content {
@@ -497,7 +491,7 @@ footer {
   }
 
   .header-logo img {
-    width: 230px;
+    width: 220px;
   }
 
   .header-text {
@@ -505,7 +499,7 @@ footer {
   }
 
   .header-text h1 {
-    font-size: 24px;
+    font-size: 1.7rem;
   }
 
   .header-text .subtitle {
@@ -513,12 +507,12 @@ footer {
   }
 
   .app-layout {
-    width: min(100%, 96%);
-    margin-top: 14px;
+    width: min(94%, 1180px);
+    margin-top: 20px;
   }
 
   .simulation-panel {
-    padding: 11px;
+    padding: 14px;
   }
 
   .information-panel {
@@ -532,9 +526,7 @@ footer {
   .button-row {
     grid-template-columns: 1fr;
   }
-}
 
-@media (max-width: 430px) {
   .values-grid {
     grid-template-columns: 1fr;
   }
@@ -542,5 +534,15 @@ footer {
   .legend {
     display: grid;
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button-row button {
+    transition: none;
   }
 }
