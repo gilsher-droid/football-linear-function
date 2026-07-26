@@ -579,6 +579,337 @@ footer {
   font-size: 14px;
 }
 
+/* שולחן עבודה: כל האפליקציה נשארת בתוך גובה המסך. */
+
+@media (min-width: 851px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #app {
+    display: grid;
+    grid-template-rows:
+      auto
+      minmax(0, 1fr)
+      auto;
+    gap: 10px;
+    height: calc(100dvh - 20px);
+    margin: 10px auto;
+  }
+
+  .app-header {
+    gap: 14px;
+    margin-bottom: 0;
+    padding: 10px 14px;
+    border-radius: 18px;
+  }
+
+  .brand-product-lockup {
+    flex-basis: 500px;
+    gap: 12px;
+  }
+
+  .fundamatics-brand {
+    width: 190px;
+    padding: 7px 14px 5px;
+  }
+
+  .brand-tagline {
+    font-size: 0.78rem;
+  }
+
+  .brand-divider {
+    font-size: 1.65rem;
+  }
+
+  .app-header h1 {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+  }
+
+  .app-header p {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .language-option {
+    padding: 6px 9px;
+  }
+
+  .fundamatics-home-link {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  .app-layout {
+    height: 100%;
+    min-height: 0;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .simulation-panel {
+    display: grid;
+    grid-template-rows:
+      auto
+      minmax(0, 1fr)
+      auto
+      auto;
+    min-height: 0;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .section-heading {
+    margin-bottom: 7px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.22rem;
+  }
+
+  .section-heading p {
+    font-size: 0.86rem;
+  }
+
+  .pitch-wrapper {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-width: 3px;
+    border-radius: 15px;
+  }
+
+  .legend {
+    gap: 6px 14px;
+    margin-top: 6px;
+    font-size: 0.82rem;
+  }
+
+  .instruction-box {
+    display: grid;
+    grid-template-columns:
+      minmax(250px, 360px)
+      minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .button-row {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .button-row button {
+    min-width: 0;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .information-panel {
+    display: grid;
+    grid-template-rows:
+      auto
+      auto
+      auto
+      minmax(0, 1fr);
+    gap: 8px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .math-card,
+  .controls-card {
+    padding: 11px 13px;
+  }
+
+  .math-card h2,
+  .controls-card h2 {
+    margin-bottom: 4px;
+    font-size: 1rem;
+  }
+
+  .main-equation {
+    margin: 2px 0;
+    font-size: clamp(1.55rem, 3vw, 2rem);
+  }
+
+  #equationExplanation {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+
+  .values-grid {
+    gap: 7px;
+  }
+
+  .value-card {
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .value-card span {
+    margin-bottom: 1px;
+    font-size: 0.75rem;
+  }
+
+  .value-card strong {
+    font-size: 1.02rem;
+  }
+
+  .identity-card {
+    padding: 9px 11px;
+  }
+
+  .identity-card h2 {
+    margin-bottom: 3px;
+    font-size: 0.9rem;
+  }
+
+  .identity-line {
+    margin: 3px 0;
+    padding: 3px 7px;
+    font-size: 0.82rem;
+  }
+
+  .identity-result {
+    margin-top: 4px;
+    padding: 4px 6px;
+    font-size: 0.88rem;
+  }
+
+  .controls-card {
+    min-height: 0;
+  }
+
+  .controls-card label {
+    margin: 5px 0 2px;
+    font-size: 0.84rem;
+  }
+
+  .controls-card label strong {
+    min-width: 62px;
+    padding: 2px 6px;
+  }
+
+  .target-heading {
+    margin-top: 8px !important;
+    padding-top: 7px;
+  }
+
+  footer {
+    padding: 0;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+}
+
+@media (min-width: 851px) and (max-height: 820px) {
+  #app {
+    gap: 6px;
+    height: calc(100dvh - 8px);
+    margin: 4px auto;
+  }
+
+  .app-header {
+    padding: 6px 10px;
+  }
+
+  .fundamatics-brand {
+    width: 165px;
+    padding-block: 5px 3px;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .app-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .app-layout {
+    gap: 10px;
+  }
+
+  .simulation-panel {
+    padding: 10px;
+  }
+
+  .section-heading {
+    margin-bottom: 4px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.05rem;
+  }
+
+  .section-heading p,
+  .model-badge {
+    font-size: 0.76rem;
+  }
+
+  .legend {
+    margin-top: 3px;
+    font-size: 0.74rem;
+  }
+
+  .instruction-box {
+    margin-top: 3px;
+    padding-block: 5px;
+    font-size: 0.75rem;
+  }
+
+  .button-row button {
+    padding-block: 6px;
+    font-size: 0.82rem;
+  }
+
+  .information-panel {
+    gap: 5px;
+  }
+
+  .math-card,
+  .controls-card {
+    padding: 8px 10px;
+  }
+
+  .value-card {
+    padding-block: 5px;
+  }
+
+  .identity-card {
+    padding: 6px 9px;
+  }
+
+  .identity-line {
+    margin: 2px 0;
+    padding-block: 2px;
+  }
+
+  .controls-card label {
+    margin-top: 3px;
+  }
+
+  .target-heading {
+    margin-top: 5px !important;
+    padding-top: 4px;
+  }
+
+  footer {
+    display: none;
+  }
+}
+
 /* טאבלט */
 
 @media (max-width: 850px) {
