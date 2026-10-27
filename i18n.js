@@ -15,6 +15,11 @@ class I18n {
   }
 
   getStoredLocale() {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (this.supportedLocales.includes(requested)) {
+      try { window.localStorage.setItem(this.storageKey, requested); } catch (_) {}
+      return requested;
+    }
     try {
       const storedLocale =
         window.localStorage.getItem(
@@ -75,7 +80,7 @@ class I18n {
     document.documentElement.lang =
       this.locale;
     document.documentElement.dir =
-      this.locale === "he"
+      ["he", "ar"].includes(this.locale)
         ? "rtl"
         : "ltr";
   }
@@ -169,6 +174,44 @@ class I18n {
 }
 
 const messages = {
+  ar: {
+    "meta.title": "الدوال الخطية في كرة القدم | Fundamatics",
+    "meta.description": "نشاط تفاعلي لاستكشاف المستقيمات والميل والزاوية والظل من خلال تسديدة أرضية نحو المرمى.",
+    "header.aria": "الدوال الخطية في كرة القدم من Fundamatics",
+    "header.title": "الدوال الخطية في كرة القدم",
+    "header.subtitle": "يمتد محور x عبر عرض الملعب، ويتجه محور y نحو المرمى، وتقاس الزاوية انطلاقًا من الاتجاه الموجب لمحور x.",
+    "header.home": "العودة إلى Fundamatics",
+    "language.label": "اختر اللغة",
+    "simulation.title": "تسديدة أرضية نحو المرمى",
+    "simulation.scale": "نصف ملعب بمقياس حقيقي: ⁦68 × 52.5⁩ مترًا.",
+    "simulation.badge": "نموذج المستقيم",
+    "simulation.aria": "نصف ملعب كرة قدم بأبعاد قياسية مع محاور إحداثيات وكرة ولاعب ومرمى ومسار تسديدة",
+    "simulation.goal": "المرمى",
+    "legend.ball": "موضع الكرة",
+    "legend.target": "نقطة الهدف",
+    "legend.path": "مسار التسديدة",
+    "actions.kick": "⚽ سدّد الكرة",
+    "actions.reset": "إعادة ضبط",
+    "simulation.instructions": "اسحب الكرة ونقطة الهدف. تُحدَّث المعادلة والزاوية والميل والظل بعد كل تغيير.",
+    "math.equationTitle": "معادلة مسار التسديدة",
+    "math.verticalExplanation": "التسديدة المستقيمة إلى مركز المرمى تمثل مستقيمًا رأسيًا.",
+    "math.slope": "الميل",
+    "math.angle": "الزاوية θ",
+    "math.tangent": "⁦tan(θ)⁩",
+    "math.pathLength": "طول المسار",
+    "math.identityTitle": "العلاقة بين الميل وظل الزاوية",
+    "math.verticalIdentity": "في المستقيم الرأسي: ⁦Δx = 0⁩، لذلك الميل غير معرّف",
+    "math.undefined": "غير معرّف",
+    "math.positiveSlope": "الميل موجب.",
+    "math.negativeSlope": "الميل سالب.",
+    "controls.ballTitle": "موضع الكرة",
+    "controls.distance": "المسافة من المرمى",
+    "controls.side": "الموضع الأفقي",
+    "controls.targetTitle": "نقطة الهدف داخل المرمى",
+    "controls.target": "موضع الهدف",
+    "unit.meters": "⁦{value}⁩ م",
+    "footer": "Fundamatics | رياضيات للحياة"
+},
   he: {
     "meta.title": "פונקציה לינארית בכדורגל — Fundamatics",
     "meta.description": "יישומון אינטראקטיבי להמחשת ישרים, שיפוע, זווית וטנגנס באמצעות בעיטה שטוחה לשער.",
